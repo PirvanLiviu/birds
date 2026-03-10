@@ -3,7 +3,6 @@ services:
     image: postgres:18-alpine
     env_file:
       - .env
-
     restart: always
     ports:
       - 5432:5432
@@ -13,6 +12,18 @@ services:
       POSTGRES_DB: bird_api
     volumes:
       - db:/var/lib/postgresql
+    networks:
+      - db_network
+  adminer:
+    image: adminer:latest
+    restart: always
+    ports:
+      - 8080:8080
+    networks:
+      - db_network
 
+networks:
+  db_network:
+    driver: bridge
 volumes:
   db:
